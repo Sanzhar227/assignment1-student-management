@@ -9,9 +9,9 @@ public class Student {
     private int credits;
 
     public Student(String name, String id, String major) {
-        setName(name);
-        setId(id);
-        setMajor(major);
+        this.name = requireText(name, "Name");
+        this.id = requireText(id, "Student ID");
+        this.major = requireText(major, "Major");
         gpa = 0.0;
         credits = 0;
     }
