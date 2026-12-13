@@ -1,6 +1,3 @@
-import java.util.Locale;
-
-/** A student with a GPA on a 0.0–4.0 scale and nonnegative earned credits. */
 public class Student {
     private String name;
     private String id;
@@ -9,11 +6,11 @@ public class Student {
     private int credits;
 
     public Student(String name, String id, String major) {
-        this.name = requireText(name, "Name");
-        this.id = requireText(id, "Student ID");
-        this.major = requireText(major, "Major");
-        gpa = 0.0;
-        credits = 0;
+        this.name = requireText(name);
+        this.id = requireText(id);
+        this.major = requireText(major);
+        this.gpa = 0.0;
+        this.credits = 0;
     }
 
     public String getName() {
@@ -21,7 +18,7 @@ public class Student {
     }
 
     public void setName(String name) {
-        this.name = requireText(name, "Name");
+        this.name = requireText(name);
     }
 
     public String getId() {
@@ -29,7 +26,7 @@ public class Student {
     }
 
     public void setId(String id) {
-        this.id = requireText(id, "Student ID");
+        this.id = requireText(id);
     }
 
     public String getMajor() {
@@ -37,7 +34,7 @@ public class Student {
     }
 
     public void setMajor(String major) {
-        this.major = requireText(major, "Major");
+        this.major = requireText(major);
     }
 
     public double getGpa() {
@@ -79,14 +76,14 @@ public class Student {
 
     @Override
     public String toString() {
-        return String.format(Locale.ROOT, "%s (%s) | %s | GPA: %.2f | Credits: %d%s",
-                name, id, major, gpa, credits, isHonors() ? " | Honors" : "");
+        return name + " (" + id + ") | Major: " + major
+                + " | GPA: " + gpa + " | Credits: " + credits;
     }
 
-    private static String requireText(String value, String field) {
-        if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException(field + " cannot be blank.");
+    private static String requireText(String text) {
+        if (text == null || text.isBlank()) {
+            throw new IllegalArgumentException("Text fields cannot be empty.");
         }
-        return value.strip();
+        return text;
     }
 }
