@@ -5,6 +5,8 @@
 This Java program creates five students, enrolls them in a course,
 and calculates GPA and credit statistics.
 
+The project applies encapsulation through private fields and validated methods. Arrays, loops, and conditions are used to process student records. The Course class demonstrates composition by storing Student objects in an array.
+
 ## Classes
 
 - `Student` stores a student's name, ID, major, GPA, and credits.
