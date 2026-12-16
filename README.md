@@ -41,6 +41,6 @@ java Main
 
 ## Reflection 
 
-One thing I learned from this assignment is that an array's size is not always the number of students in it. My course has six slots, but only five students are enrolled. The last slot is null, so the program skips it and divides the GPA sum by five, not six.
+One thing I learned from this assignment is that an array's size is not always the number of students in it. My course has six slots, but only five students are enrolled. The last slot is null, so the program skips it and divides the GPA sum by five, not six. The main challenge was handling empty array slots correctly when calculating the average GPA and finding the student with the most credits.
 
 I also learned why it helps to make fields private. For example, Main cannot change a student's GPA directly. Instead, it calls updateGPA(), which uses setGpa() to check that the value is between 0.0 and 4.0. This keeps the validation in one place and makes Main easier to read.
